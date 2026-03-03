@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Eco-Friendly Travel Planner</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background: rgb(167, 72, 72);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #06adf0;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #0c7a9b;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #bfc223;
+        }
+
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f8e9;
+            border-left: 5px solid #08b399;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌱 Eco-Friendly Travel Planner</h1>
+
+    <label>Destination:</label>
+    <input type="text" id="destination" placeholder="Enter destination">
+
+    <label>Number of Days:</label>
+    <input type="number" id="days" placeholder="Enter days">
+
+    <label>Budget (₹):</label>
+    <input type="number" id="budget" placeholder="Enter budget">
+
+    <label>Transport Mode:</label>
+    <select id="transport">
+        <option>Train</option>
+        <option>Bus</option>
+        <option>Bicycle</option>
+        <option>Walking</option>
+        <option>Flight (Carbon Offset)</option>
+    </select>
+
+    <label>Stay Type:</label>
+    <select id="stay">
+        <option>Eco Lodge</option>
+        <option>Homestay</option>
+        <option>Green Hotel</option>
+    </select>
+
+    <button onclick="generatePlan()">Generate Eco Plan</button>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+    function generatePlan() {
+        let destination = document.getElementById("destination").value;
+        let days = document.getElementById("days").value;
+        let budget = document.getElementById("budget").value;
+        let transport = document.getElementById("transport").value;
+        let stay = document.getElementById("stay").value;
+
+        if (destination === "" || days === "" || budget === "") {
+            alert("Please fill all details!");
+            return;
+        }
+
+        let output = `
+        <h3>🌍 Your Eco-Friendly Travel Plan</h3>
+        <p><b>Destination:</b> ${destination}</p>
+        <p><b>Duration:</b> ${days} days</p>
+        <p><b>Budget:</b> ₹${budget}</p>
+        <p><b>Transport:</b> ${transport}</p>
+        <p><b>Accommodation:</b> ${stay}</p>
+        <p>♻️ Tips: Carry reusable bottles, eat local food, avoid plastic.</p>
+        `;
+
+        document.getElementById("result").innerHTML = output;
+        document.getElementById("result").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
