@@ -1,2 +1,2 @@
 # Eco-friendly-travel-planner
-ECO FRIENDLY PLANNER
+ECO FRIENDLY TRIP PLANNER
